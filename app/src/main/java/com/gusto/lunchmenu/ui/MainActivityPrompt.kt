@@ -1,4 +1,4 @@
-package com.gusto.lunchmenu
+package com.gusto.lunchmenu.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text

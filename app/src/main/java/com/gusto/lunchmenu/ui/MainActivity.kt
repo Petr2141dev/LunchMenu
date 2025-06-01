@@ -1,4 +1,4 @@
-package com.gusto.lunchmenu
+package com.gusto.lunchmenu.ui
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
