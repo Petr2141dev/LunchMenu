@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gusto.lunchmenu.databinding.ActivityMainBinding
 import com.gusto.lunchmenu.ui.theme.MyApplicationTheme
 
@@ -25,7 +26,7 @@ class MainActivity : AppCompatActivity() {
          * Below are two functions that can be used to get started
          * Uncomment one and remove the other
          */
-//        setupComposeUI()
+        setupComposeUI()
 //        setupFragmentUI()
     }
 
@@ -39,11 +40,14 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
+                val viewModel: LunchViewModel = viewModel()
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainActivityPrompt(
+                    LunchScreen(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(innerPadding)
+                            .padding(innerPadding),
+                        viewModel = viewModel
                     )
                 }
             }
