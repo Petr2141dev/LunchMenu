@@ -2,7 +2,6 @@ package com.gusto.lunchmenu.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.gusto.lunchmenu.domain.model.WeeklyMenu
 import com.gusto.lunchmenu.domain.usecase.GetFormattedLunchMenuUseCase
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
