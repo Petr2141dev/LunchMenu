@@ -1,15 +1,14 @@
 package com.gusto.lunchmenu.ui
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gusto.lunchmenu.databinding.ActivityMainBinding
 import com.gusto.lunchmenu.di.ServiceLocator
 import com.gusto.lunchmenu.ui.theme.MyApplicationTheme
@@ -48,7 +47,7 @@ class MainActivity : AppCompatActivity() {
         setContent {
             MyApplicationTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LunchScreen(
+                    LunchScreenContainer(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
