@@ -5,18 +5,18 @@ The project is based on the [Gusto Lunch Menu](READMETASK.md) specification prov
 
 ### This project has been tested only on this version
 
-Android Studio Meerkat Feature Drop | 2024.3.2 Patch 1
-Build #AI-243.26053.27.2432.13536105, built on May 22, 2025
-Runtime version: 21.0.6+-13368085-b895.109 x86_64
-VM: OpenJDK 64-Bit Server VM by JetBrains s.r.o.
-Toolkit: sun.lwawt.macosx.LWCToolkit
-macOS 13.1
-GC: G1 Young Generation, G1 Concurrent GC, G1 Old Generation
-Memory: 2048M
-Cores: 8
-Metal Rendering is ON
-Registry:
-ide.experimental.ui=true
+Android Studio Meerkat Feature Drop | 2024.3.2 Patch 1  
+Build #AI-243.26053.27.2432.13536105, built on May 22, 2025  
+Runtime version: 21.0.6+-13368085-b895.109 x86_64  
+VM: OpenJDK 64-Bit Server VM by JetBrains s.r.o.  
+Toolkit: sun.lwawt.macosx.LWCToolkit  
+macOS 13.1  
+GC: G1 Young Generation, G1 Concurrent GC, G1 Old Generation  
+Memory: 2048M  
+Cores: 8  
+Metal Rendering is ON  
+Registry:  
+ide.experimental.ui=true  
 
 ### How to Run
 
@@ -77,7 +77,7 @@ As this is a technical assessment, I’ve made reasonable assumptions based on t
 | State Observation    | StateFlow + collectAsState()                | Reactive UI updates from ViewModel             |
 
 ## Architecture
-MVVM + clean architecture
+MVVM + clean architecture  
 data -> domain <- presentation
 
 This assignment was treated as a technical showcase. While questions about the real-world application of "planning" remain, the implemented solution demonstrates:
@@ -93,11 +93,11 @@ This assignment was treated as a technical showcase. While questions about the r
 
 If needed, I’d be happy to iterate on the solution with clarified requirements in a future round.
 
-Contact
+### Contact  
 If you have any questions or would like to get in touch, feel free to contact me:
 
-Email: petr2141@gmail.com
-LinkedIn: linkedin.com/in/peter-sulilo
-I'm open to feedback, suggestions, or collaboration opportunities.
+Email: petr2141@gmail.com  
+LinkedIn: linkedin.com/in/peter-sulilo  
+I'm open to feedback, suggestions, or collaboration opportunities.  
 
 
