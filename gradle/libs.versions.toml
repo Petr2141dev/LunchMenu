@@ -12,7 +12,9 @@ appcompat = "1.7.0"
 fragment = "1.8.7"
 constraintLayout = "2.2.1"
 material = "1.12.0"
-composeCompiler = "1.5.13"
+composeCompiler = "1.5.15"
+coroutines = "1.10.2"
+
 
 
 [libraries]
@@ -36,6 +38,7 @@ androidx-fragment = { group = "androidx.fragment" , name = "fragment", version.r
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintLayout" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-compose-compiler = { group = "androidx.compose.compiler", name = "compiler", version.ref = "composeCompiler" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
