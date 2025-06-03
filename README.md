@@ -1,53 +1,103 @@
 # Gusto Lunch Menu
 
-Welcome to the Gusto Technical Phone Assessment! This project is a starting point for the below problem.
+Welcome! This repository contains my implementation of the Gusto technical assignment.
+The project is based on the [Gusto Lunch Menu](READMETASK.md) specification provided in the assessment brief.
 
-## The Project
+### This project has been tested only on this version
 
-This project will serve as a starting point in the interview process. Once this project has been evaluated by our engineering team, you may be invited for a full panel interview with various members of the team. At the full panel interview, we'll review this project with you and ask you to enhance it with a new set of requirements. 
+Android Studio Meerkat Feature Drop | 2024.3.2 Patch 1
+Build #AI-243.26053.27.2432.13536105, built on May 22, 2025
+Runtime version: 21.0.6+-13368085-b895.109 x86_64
+VM: OpenJDK 64-Bit Server VM by JetBrains s.r.o.
+Toolkit: sun.lwawt.macosx.LWCToolkit
+macOS 13.1
+GC: G1 Young Generation, G1 Concurrent GC, G1 Old Generation
+Memory: 2048M
+Cores: 8
+Metal Rendering is ON
+Registry:
+ide.experimental.ui=true
 
-As you tackle this problem, keep in mind we'll be looking for the following:
+### How to Run
 
-* Code structure and software architecture principles
-* Ability to navigate ambiguous requirements
-* Your unique strengths as a software engineer
+```bash
+git clone https://github.com/gustobot/Petr-Sulilo-And26.git
+cd Petr-Sulilo-And26
+# Then open in Android Studio
+```
 
-At the end of this session, make sure you push what you've completed and your interview has access to your repo.
+### Project Status & Roadmap
+In addition to the code itself, there are a number of other factors that contribute to the overall quality of the product:
 
-## The Problem
+| Status | Task                                                                                                                                                                              |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🚀     | **[Git Flow Strategy.md](Git%20Flow%20Strategy.md)**: Implemented a branching strategy to manage feature development and releases.                                                                               |
+| 🚀     | **Unit and Instrumented Tests**: Developed unit tests and instrumented tests to ensure code quality and functionality.                                                            |
+| 🚀     | **Support for Configuration Changes**: Implemented support for handling device rotation and other configuration changes gracefully.                                               |
+| 🚀     | **Documentation**: Comprehensive documentation has been created (like this page) to assist users and developers.                                                                  |
+| TODO   | **Add ROOM Database**: Plan to implement a ROOM database for caching and a local data source to enhance data management and offline capabilities.                                 |
+| TODO   | **Detailed Code Comments**: Plan to add thorough comments throughout the code for better understanding and maintainability.                                                       |
+| TODO   | **Naming Conventions**: Plan to establish and follow consistent naming conventions throughout the codebase.                                                                       |
+| TODO   | **Modularity**: Plan to refactor the project into multiple modules for better organization and scalability.                                                                       |
+| TODO   | **Stability Monitoring and Event Analysis**: Plan to implement monitoring tools such as Crashlytics or Sentry to track app stability and user events.                             |
+| TODO   | **CI/CD and Static Code Analysis**: Plan to set up Continuous Integration and Continuous Deployment (CI/CD) pipelines along with static code analysis for code quality assurance. |
 
-At Gusto, we really enjoy our catered lunches. We use a rotating schedule for the lunch menu, but it has been tricky for us to keep track of it. To help us plan our week, we'd like an app that displays the lunch schedule on a calendar. You'll find the raw lunch schedule data below.
+This project was designed as an MVP (Minimum Viable Product) to demonstrate engineering capabilities and familiarity with modern Android development practices.
 
-### Rotating Lunch Schedule
+While implementing the core functionality, I identified several areas where the problem statement could benefit from further clarification to better align the solution with real user needs.
 
-* Week 1
-  * Monday - Chicken and waffles
-  * Tuesday - Tacos
-  * Wednesday - Curry
-  * Thursday - Pizza
-  * Friday - Sushi
-* Week 2
-  * Monday - Breakfast for lunch
-  * Tuesday - Hamburgers
-  * Wednesday - Spaghetti
-  * Thursday - Salmon
-  * Friday - Sandwiches
+### Questions:
 
-## Starting Point
+| Topic                  | Question / Clarification Request                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Design Mockups         | Are there any UI design mockups available to guide layout, color, and typography decisions?                         |
+| Planning Functionality | What exactly is meant by “planning our week”? Does the app allow editing meals, reordering, or marking preferences? |
+| Meal Interaction       | Should the user be able to change a meal name, swap meals across days, or remove meals?                             |
+| Purpose of Meal Types  | How does the type of meal influence weekly planning? Or is this purely illustrative?                                |
 
-This project has a few things set up for you to start (detailed below), but don't feel glued to them. If there's a library we didn't include, feel free to add it as a dependency. And if there's a tool we added, it's not required that you use it!
+### Problem Analysis
 
-* Dependencies in [build.gradle](app/build.gradle.kts)
-  * In addition to dependencies added from making a new project, we've added a few common AndroidX/Jetpack libraries, as well as Kotlin Coroutines.
-  * While you're welcome to use any async tools you like, the data source provided uses `suspend`. If you'd like to not use coroutines, you'll need to tweak the data source to align with your tools
-* [MainActivity](app/src/main/java/com/gusto/lunchmenu/MainActivity.kt)
-  * A simple `Activity` used as the entry point for the app
-    * See `onCreate` for two options to get started. Uncomment one and remove the other.
-      * `setupComposeUI` - Simple layout with `Scaffold` displaying `MainActivityPrompt`
-      * `setupFragmentUI` - Simple layout with a `Toolbar` and a `FragmentContainerView` displaying the `MainFragment`
-* [MainFragment](app/src/main/java/com/gusto/lunchmenu/MainFragment.kt)
-  * A blank `Fragment` with a `ViewBinding` setup for easy access to views 
-* [LunchMenuDataSource](app/src/main/java/com/gusto/lunchmenu/LunchMenuDataSource.kt)
-  * This is where you'll access the above menu. We've provided a very basic faked async resource that returns it's data after a 3 second delay to simulate a network request.
+The provided lunch schedule is displayed correctly, but the current MVP implementation doesn't fully address the phrase "to help us plan our week."
+A clarification of the real user pain point would help better align the app’s features with its goals.
+
+For example, is the problem simply remembering the menu, or is it coordinating preferences, managing dietary constraints, or syncing across a team?
+
+As this is a technical assessment, I’ve made reasonable assumptions based on the instructions and kept the implementation focused and clean.
+
+### Tech Stack
+
+| Category             | Technology / Library                        | Purpose                                        |
+| -------------------- | ------------------------------------------- | ---------------------------------------------- |
+| Language             | Kotlin                                      | Primary programming language                   |
+| UI Framework         | Jetpack Compose (Material 3)                | Modern declarative UI framework                |
+| Lifecycle & State    | ViewModel + viewmodel-compose + StateFlow   | Lifecycle-aware state management               |
+| Asynchronous Work    | Kotlin Coroutines + kotlinx-coroutines-test | Background processing and coroutine testing    |
+| Dependency Injection | Manual (Service Locator + ViewModelFactory) | Lightweight DI without Hilt or Koin            |
+| Unit Testing         | JUnit + Coroutines Test                     | Testing use cases and business logic           |
+| State Observation    | StateFlow + collectAsState()                | Reactive UI updates from ViewModel             |
+
+## Architecture
+MVVM + clean architecture
+data -> domain <- presentation
+
+This assignment was treated as a technical showcase. While questions about the real-world application of "planning" remain, the implemented solution demonstrates:
+
+- Code structure and layering
+    
+- Use of modern Android tools (Compose, Coroutines, StateFlow)
+    
+- Thoughtful handling of asynchronous operations and loading states
+    
+- A scalable and testable approach that could be extended further during a follow-up session
+    
+
+If needed, I’d be happy to iterate on the solution with clarified requirements in a future round.
+
+Contact
+If you have any questions or would like to get in touch, feel free to contact me:
+
+Email: petr2141@gmail.com
+LinkedIn: linkedin.com/in/peter-sulilo
+I'm open to feedback, suggestions, or collaboration opportunities.
 
 
