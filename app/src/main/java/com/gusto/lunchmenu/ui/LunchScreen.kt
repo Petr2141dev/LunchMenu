@@ -1,14 +1,18 @@
 package com.gusto.lunchmenu.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -22,16 +26,40 @@ fun LunchScreenContainer(
     modifier: Modifier = Modifier,
     viewModel: LunchViewModel
 ) {
-    val items by viewModel.weeklyMenu.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     LunchScreen(
         modifier = modifier,
-        weeklyMenus = items
+        uiState = uiState,
     )
 }
 
 @Composable
 fun LunchScreen(
+    uiState: UiState,
+    modifier: Modifier = Modifier
+) {
+
+    when (uiState) {
+        is UiState.Loading -> LunchLoadingScreen()
+        is UiState.Error   -> LunchErrorScreen(uiState.message)
+        is UiState.Success -> LunchShowDataScreen(uiState.data, modifier)
+    }
+
+}
+
+@Composable
+fun LunchLoadingScreen(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment =  Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun LunchShowDataScreen(
     weeklyMenus: List<WeeklyMenu>,
     modifier: Modifier = Modifier
 ) {
@@ -61,6 +89,16 @@ fun LunchScreen(
     }
 }
 
+@Composable
+fun LunchErrorScreen(error: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text = error, color = Color.Red)
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun LunchScreenPreview() {
@@ -87,5 +125,5 @@ fun LunchScreenPreview() {
         )
     )
 
-    LunchScreen(weeklyMenus = sampleData)
+    LunchScreen(uiState = UiState.Success(sampleData))
 }
